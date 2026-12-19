@@ -15,7 +15,7 @@ Control your **Fosi Audio ZD3** with your phone’s infrared emitter. Swipe the 
 **[Download the latest APK](https://github.com/Jason3900/fosi-zd3-control/releases/latest)** · [All releases](https://github.com/Jason3900/fosi-zd3-control/releases) · [Report an issue](https://github.com/Jason3900/fosi-zd3-control/issues)
 
 <p align="center">
-  <img src="docs/remote.png" width="244" alt="ZD3 Remote with a volume dial, playback controls, and an input selector">
+  <img src="docs/remote.png" width="285" alt="ZD3 Remote with a volume dial, playback controls, and an input selector">
   &nbsp;&nbsp;
   <img src="docs/widget.png" width="299" alt="Android home screen widget with volume, mute, power, and five input buttons">
 </p>
@@ -26,7 +26,13 @@ Control your **Fosi Audio ZD3** with your phone’s infrared emitter. Swipe the 
 2. **Install the APK.** Under **Assets** on the release page, download and open the file ending in `-universal.apk`. The same APK works across CPU architectures.
 3. **Test the connection.** Turn on the ZD3, point your phone’s IR emitter at its front panel, and tap the display icon next to the orange power button. The ZD3’s screen should toggle on or off.
 
-The app works offline. Its interface is in Simplified Chinese. The Bluetooth icon on the input selector switches the ZD3 to its Bluetooth input.
+The app works offline. The Bluetooth icon on the input selector switches the ZD3 to its Bluetooth input.
+
+## Language
+
+Tap the **globe** near the top right to choose a language or **System default**. Your choice is saved. On Android 13 and later, this also syncs with the app language in Android settings.
+
+Available in English, Simplified Chinese, Traditional Chinese, German, Spanish, French, Indonesian, Italian, Japanese, Korean, Portuguese, and Russian.
 
 ## Controls
 
@@ -38,25 +44,29 @@ The app works offline. Its interface is in Simplified Chinese. The Bluetooth ico
 | Playback | Use the previous, play/pause, and next buttons below the dial. Support depends on the input and playback device. |
 | Power and display | Tap the orange button to toggle power or the adjacent display icon to toggle the screen. |
 
-**Check the ZD3 for the current volume and input.** Infrared communication is one-way. “已发送” (Sent) means your phone sent a command. The wheel starts on USB and sends an input command only when you interact with it.
+**Check the ZD3 for the current volume and input.** Infrared communication is one-way. “Sent” means your phone sent a command. The wheel starts on USB and sends an input command only when you interact with it.
 
 ## Home screen widget
 
-Tap **添加桌面小组件** (Add home screen widget) at the bottom of the app and confirm the launcher prompt. You can also press and hold an empty area on your home screen, open **Widgets**, and drag **ZD3 遥控** into a free **4 × 2** space.
+Tap **Add home screen widget** at the bottom of the app and confirm. You can also press and hold a blank area of your home screen, open **Widgets**, and drag **ZD3 Remote** into a free space.
 
-The top row controls volume, mute, and power. The bottom row selects an input. Tap **ZD3** in the upper left to open the full remote.
+- **Compact (2 × 2)** — Scroll the icons on the right up or down, then tap an input to send the command. The left side controls power, mute, and volume.
+- **Wide (4 × 2)** — Resize the widget horizontally to show all five inputs in one row. Tap any icon to switch directly.
+
+Tap **ZD3** in either layout to open the remote. The launcher determines the exact size and available resize options.
+
 
 ## Troubleshooting
 
 **Why does my Xiaomi phone skip the widget confirmation prompt?**
 
-Tap **打开权限设置** (Open permission settings) in the app’s dialog. Under **其他权限** (Other permissions), set **桌面快捷方式** (Home screen shortcuts) to **始终允许** (Always allow), then try again. If the app reports success, check your other home screen pages.
+Tap **Permissions** in the app’s dialog. Under **其他权限** (Other permissions), set **桌面快捷方式** (Home screen shortcuts) to **始终允许** (Always allow), then try again. If the app reports success, check your other home screen pages.
 
-**What does “未检测到红外发射器” (No IR emitter detected) mean?**
+**What does “No IR emitter detected” mean?**
 
 Check whether your phone model includes an IR emitter. Some manufacturers restrict access to their own remote app, so Android may report the emitter as unavailable to other apps.
 
-**Why does the app show “已发送” (Sent) while the ZD3 stays unresponsive?**
+**Why does the app show “Sent” while the ZD3 stays unresponsive?**
 
 Move closer, aim directly at the ZD3’s front panel, and check that your phone case or another object is clear of the emitter. Test again with the display button. If the problem persists, include your phone model, Android version, app version, and the affected buttons in an [issue](https://github.com/Jason3900/fosi-zd3-control/issues).
 

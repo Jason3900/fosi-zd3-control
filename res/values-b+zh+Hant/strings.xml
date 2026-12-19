@@ -1,0 +1,34 @@
+<resources>
+    <string name="app_name">ZD3 遙控器</string>
+    <string name="language">語言</string>
+    <string name="system_language">跟隨系統</string>
+    <string name="inputs">輸入來源</string>
+    <string name="swipe">左右滑動切換</string>
+    <string name="volume_hint">上下滑動圓盤，或長按 − / +</string>
+    <string name="sent">已傳送 · %1$s</string>
+    <string name="no_ir">未偵測到紅外線發射器</string>
+    <string name="ir_failed">紅外線傳送失敗</string>
+    <string name="busy">請稍後再試</string>
+    <string name="power">電源</string>
+    <string name="mute">靜音</string>
+    <string name="up">音量 +</string>
+    <string name="down">音量 −</string>
+    <string name="play">播放 / 暫停</string>
+    <string name="previous">上一首</string>
+    <string name="next">下一首</string>
+    <string name="display">顯示螢幕</string>
+    <string name="optical">光纖</string>
+    <string name="coax">同軸</string>
+    <string name="bt">藍牙</string>
+    <string name="open">開啟遙控器</string>
+    <string name="add_widget">新增主畫面小工具</string>
+    <string name="another_widget">再新增一個小工具</string>
+    <string name="wait_widget">等待主畫面確認…</string>
+    <string name="added">已新增，請查看主畫面。</string>
+    <string name="not_added">未新增小工具</string>
+    <string name="close">關閉</string>
+    <string name="settings">開啟權限設定</string>
+    <string name="widget_description">電源、音量、靜音和五種輸入來源。輕觸 ZD3 開啟遙控器。</string>
+    <string name="manual">長按主畫面空白處，在小工具中找到「%1$s」，拖曳到有 2 × 2 空間的頁面。</string>
+    <string name="xiaomi">若未出現確認視窗，請在「其他權限」中將「主畫面捷徑」設為「一律允許」，再返回重試。</string>
+</resources>

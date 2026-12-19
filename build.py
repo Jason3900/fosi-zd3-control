@@ -35,11 +35,6 @@ def main():
         if folder.exists():
             shutil.rmtree(folder)
         folder.mkdir(parents=True)
-    run(javac, "--release", "8", "-encoding", "UTF-8", "-d", "build/tests",
-        "src/Key.java", "src/SlideSteps.java", *Path("test").glob("*.java"))
-    run(java, "-cp", "build/tests", "io.jason.zd3remote.KeyTest")
-    run(java, "-cp", "build/tests", "io.jason.zd3remote.SlideTest")
-
     aapt = bt / "aapt2"
     run(aapt, "compile", "--dir", "res", "-o", "build/res.zip")
     run(aapt, "link", "-I", platform, "--manifest", "AndroidManifest.xml",
@@ -47,6 +42,11 @@ def main():
     sources = [*Path("src").glob("*.java"), *(build / "gen").rglob("*.java")]
     run(javac, "--release", "8", "-encoding", "UTF-8", "-classpath", platform,
         "-d", classes, *sources)
+    run(javac, "--release", "8", "-encoding", "UTF-8", "-classpath", classes,
+        "-d", "build/tests", *Path("test").glob("*.java"))
+    test_path = os.pathsep.join([str(classes), "build/tests"])
+    run(java, "-cp", test_path, "io.jason.zd3remote.KeyTest")
+    run(java, "-cp", test_path, "io.jason.zd3remote.SlideTest")
     run(jdk / "bin/jar", "cf", "build/classes.jar", "-C", classes, ".")
     run(java, "-cp", bt / "lib/d8.jar", "com.android.tools.r8.D8", "--release", "--min-api", "26",
         "--lib", platform, "--output", "build/dex", "build/classes.jar")

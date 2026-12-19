@@ -1,0 +1,34 @@
+<resources>
+    <string name="app_name">ZD3 遥控</string>
+    <string name="language">语言</string>
+    <string name="system_language">跟随系统</string>
+    <string name="inputs">输入源</string>
+    <string name="swipe">左右滑动切换</string>
+    <string name="volume_hint">上下滑动圆盘，或长按 − / +</string>
+    <string name="sent">已发送 · %1$s</string>
+    <string name="no_ir">未检测到红外发射器</string>
+    <string name="ir_failed">红外发送失败</string>
+    <string name="busy">请稍后再按</string>
+    <string name="power">电源</string>
+    <string name="mute">静音</string>
+    <string name="up">音量 +</string>
+    <string name="down">音量 −</string>
+    <string name="play">播放 / 暂停</string>
+    <string name="previous">上一曲</string>
+    <string name="next">下一曲</string>
+    <string name="display">显示屏</string>
+    <string name="optical">光纤</string>
+    <string name="coax">同轴</string>
+    <string name="bt">蓝牙</string>
+    <string name="open">打开遥控器</string>
+    <string name="add_widget">添加桌面小组件</string>
+    <string name="another_widget">已添加小组件 · 再添加一个</string>
+    <string name="wait_widget">等待桌面确认…</string>
+    <string name="added">已添加，请在桌面有空位的页面查看</string>
+    <string name="not_added">未添加新的小组件</string>
+    <string name="close">关闭</string>
+    <string name="settings">打开权限设置</string>
+    <string name="widget_description">电源、音量、静音和五路输入。轻触 ZD3 打开完整遥控器。</string>
+    <string name="manual">也可以长按桌面空白处，在小部件中找到「%1$s」，拖到有 2 × 2 空位的页面。</string>
+    <string name="xiaomi">如果没有出现添加确认框，请在「其他权限」中将「桌面快捷方式」设为「始终允许」，再返回重试。</string>
+</resources>

@@ -1,25 +1,25 @@
 package io.jason.zd3remote;
 
 enum Key {
-    POWER("电源", 0x05),
-    MUTE("静音", 0x02),
-    UP("音量 +", 0x03),
-    DOWN("音量 −", 0x07),
-    PLAY("播放 / 暂停", 0x0A),
-    NEXT("下一曲", 0x06),
-    PREVIOUS("上一曲", 0x04),
-    COAX("同轴", 0x09),
-    OPTICAL("光纤", 0x08),
-    USB("USB", 0x11),
-    HDMI("HDMI ARC", 0x13),
-    BT("蓝牙", 0x15),
-    DISPLAY("显示屏", 0x01);
+    POWER(R.string.power, 0x05),
+    MUTE(R.string.mute, 0x02),
+    UP(R.string.up, 0x03),
+    DOWN(R.string.down, 0x07),
+    PLAY(R.string.play, 0x0A),
+    NEXT(R.string.next, 0x06),
+    PREVIOUS(R.string.previous, 0x04),
+    COAX(R.string.coax, 0x09),
+    OPTICAL(R.string.optical, 0x08),
+    USB(R.string.usb, 0x11),
+    HDMI(R.string.hdmi, 0x13),
+    BT(R.string.bt, 0x15),
+    DISPLAY(R.string.display, 0x01);
 
     static final int CARRIER_HZ = 38000;
-    final String label;
+    final int label;
     private final int command;
 
-    Key(String label, int command) {
+    Key(int label, int command) {
         this.label = label;
         this.command = command;
     }

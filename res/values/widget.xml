@@ -23,15 +23,4 @@
         <item name="android:autoSizeStepGranularity">1sp</item>
         <item name="android:padding">3dp</item>
     </style>
-    <style name="SourceLabel">
-        <item name="android:layout_width">match_parent</item>
-        <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_marginTop">2dp</item>
-        <item name="android:gravity">center</item>
-        <item name="android:textSize">11sp</item>
-        <item name="android:textColor">#F6F5F3</item>
-        <item name="android:includeFontPadding">false</item>
-        <item name="android:fontFamily">sans-serif-medium</item>
-        <item name="android:maxLines">1</item>
-    </style>
 </resources>

@@ -1,0 +1,34 @@
+<resources>
+    <string name="app_name">ZD3 리모컨</string>
+    <string name="language">언어</string>
+    <string name="system_language">시스템 기본값</string>
+    <string name="inputs">입력</string>
+    <string name="swipe">좌우로 밀어 전환</string>
+    <string name="volume_hint">위아래로 밀거나 − / + 를 길게 누르세요</string>
+    <string name="sent">전송됨 · %1$s</string>
+    <string name="no_ir">적외선 송신기를 찾을 수 없습니다</string>
+    <string name="ir_failed">적외선 전송 실패</string>
+    <string name="busy">잠시 후 다시 시도하세요</string>
+    <string name="power">전원</string>
+    <string name="mute">음소거</string>
+    <string name="up">음량 +</string>
+    <string name="down">음량 −</string>
+    <string name="play">재생 / 일시 정지</string>
+    <string name="previous">이전 곡</string>
+    <string name="next">다음 곡</string>
+    <string name="display">화면</string>
+    <string name="optical">광 입력</string>
+    <string name="coax">동축</string>
+    <string name="bt">블루투스</string>
+    <string name="open">리모컨 열기</string>
+    <string name="add_widget">홈 화면에 위젯 추가</string>
+    <string name="another_widget">위젯 하나 더 추가</string>
+    <string name="wait_widget">확인 대기 중…</string>
+    <string name="added">위젯을 추가했습니다. 홈 화면을 확인하세요.</string>
+    <string name="not_added">위젯이 추가되지 않았습니다</string>
+    <string name="close">닫기</string>
+    <string name="settings">권한 설정 열기</string>
+    <string name="widget_description">전원, 음량, 음소거 및 5가지 입력을 제어합니다. ZD3를 눌러 리모컨을 여세요.</string>
+    <string name="manual">홈 화면의 빈 곳을 길게 누르고 위젯 목록에서 ‘%1$s’을 찾아 2 × 2 크기의 빈 곳으로 드래그하세요.</string>
+    <string name="xiaomi">확인 창이 표시되지 않으면 ‘기타 권한’에서 ‘홈 화면 바로가기’를 ‘항상 허용’으로 설정하고 다시 시도하세요.</string>
+</resources>

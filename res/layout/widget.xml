@@ -3,51 +3,36 @@
     android:padding="7dp" android:orientation="vertical" android:background="@drawable/panel">
     <LinearLayout style="@style/Row">
         <TextView android:id="@+id/open" style="@style/Tile" android:text="ZD3"
-            android:contentDescription="打开遥控器" android:textStyle="bold"
+            android:contentDescription="@string/open" android:textStyle="bold"
             android:background="@android:color/transparent" android:textColor="#FF884E"/>
         <ImageView android:id="@+id/down" style="@style/Tile"
             android:src="@drawable/ic_down" android:scaleType="centerInside"
-            android:contentDescription="音量 −"/>
+            android:contentDescription="@string/down"/>
         <ImageView android:id="@+id/mute" style="@style/Tile"
             android:src="@drawable/ic_mute" android:scaleType="centerInside"
-            android:contentDescription="静音"/>
+            android:contentDescription="@string/mute"/>
         <ImageView android:id="@+id/up" style="@style/Tile"
             android:src="@drawable/ic_up" android:scaleType="centerInside"
-            android:contentDescription="音量 +"/>
+            android:contentDescription="@string/up"/>
         <ImageView android:id="@+id/power" style="@style/Tile"
             android:src="@drawable/ic_power" android:scaleType="centerInside"
-            android:contentDescription="电源" android:background="@drawable/orange"/>
+            android:contentDescription="@string/power" android:background="@drawable/orange"/>
     </LinearLayout>
     <LinearLayout style="@style/Row">
-        <LinearLayout android:id="@+id/usb" style="@style/Tile"
-            android:orientation="vertical" android:contentDescription="USB">
-            <ImageView android:layout_width="20dp" android:layout_height="20dp"
-                android:src="@drawable/ic_usb" />
-            <TextView style="@style/SourceLabel" android:text="USB" />
-        </LinearLayout>
-        <LinearLayout android:id="@+id/hdmi" style="@style/Tile"
-            android:orientation="vertical" android:contentDescription="HDMI">
-            <ImageView android:layout_width="20dp" android:layout_height="20dp"
-                android:src="@drawable/ic_hdmi" />
-            <TextView style="@style/SourceLabel" android:text="HDMI" />
-        </LinearLayout>
-        <LinearLayout android:id="@+id/optical" style="@style/Tile"
-            android:orientation="vertical" android:contentDescription="光纤">
-            <ImageView android:layout_width="20dp" android:layout_height="20dp"
-                android:src="@drawable/ic_optical" />
-            <TextView style="@style/SourceLabel" android:text="光纤" />
-        </LinearLayout>
-        <LinearLayout android:id="@+id/coax" style="@style/Tile"
-            android:orientation="vertical" android:contentDescription="同轴">
-            <ImageView android:layout_width="20dp" android:layout_height="20dp"
-                android:src="@drawable/ic_coax" />
-            <TextView style="@style/SourceLabel" android:text="同轴" />
-        </LinearLayout>
-        <LinearLayout android:id="@+id/bt" style="@style/Tile"
-            android:orientation="vertical" android:contentDescription="蓝牙">
-            <ImageView android:layout_width="20dp" android:layout_height="20dp"
-                android:src="@drawable/ic_bt" />
-            <TextView style="@style/SourceLabel" android:text="蓝牙" />
-        </LinearLayout>
+        <ImageView android:id="@+id/usb" style="@style/Tile"
+            android:src="@drawable/ic_usb" android:scaleType="centerInside"
+            android:contentDescription="@string/usb" />
+        <ImageView android:id="@+id/hdmi" style="@style/Tile"
+            android:src="@drawable/ic_hdmi" android:scaleType="centerInside"
+            android:contentDescription="@string/hdmi" />
+        <ImageView android:id="@+id/optical" style="@style/Tile"
+            android:src="@drawable/ic_optical" android:scaleType="centerInside"
+            android:contentDescription="@string/optical" />
+        <ImageView android:id="@+id/coax" style="@style/Tile"
+            android:src="@drawable/ic_coax" android:scaleType="centerInside"
+            android:contentDescription="@string/coax" />
+        <ImageView android:id="@+id/bt" style="@style/Tile"
+            android:src="@drawable/ic_bt" android:scaleType="centerInside"
+            android:contentDescription="@string/bt" />
     </LinearLayout>
 </LinearLayout>

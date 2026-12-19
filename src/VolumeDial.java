@@ -11,6 +11,7 @@ import java.util.function.Consumer;
 final class VolumeDial extends FrameLayout {
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final SlideSteps steps = new SlideSteps();
+    private final String muteLabel;
     private final int size;
     private final float density;
     private Consumer<Key> listener;
@@ -20,6 +21,7 @@ final class VolumeDial extends FrameLayout {
     VolumeDial(Context context, int size, ImageButton down, ImageButton mute, ImageButton up) {
         super(context);
         this.size = size;
+        muteLabel = context.getString(R.string.mute);
         density = getResources().getDisplayMetrics().density;
         paint.setStrokeCap(Paint.Cap.ROUND);
         paint.setTextAlign(Paint.Align.CENTER);
@@ -144,7 +146,7 @@ final class VolumeDial extends FrameLayout {
         canvas.drawText("VOL", 0, -70, paint);
         paint.setLetterSpacing(0);
         paint.setTextSize(12);
-        canvas.drawText("静音", 0, 79, paint);
+        canvas.drawText(muteLabel, 0, 79, paint);
         canvas.restore();
     }
 }

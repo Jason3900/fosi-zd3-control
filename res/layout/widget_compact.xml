@@ -1,0 +1,42 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:padding="5dp" android:background="@drawable/panel">
+    <LinearLayout android:layout_width="0dp" android:layout_height="match_parent"
+        android:layout_weight="2" android:orientation="vertical">
+        <LinearLayout style="@style/Row">
+            <TextView android:id="@+id/open" style="@style/Tile" android:text="ZD3"
+                android:contentDescription="@string/open" android:textStyle="bold"
+                android:background="@android:color/transparent" android:textColor="#FF884E"/>
+            <ImageView android:id="@+id/power" style="@style/Tile"
+                android:src="@drawable/ic_power" android:scaleType="centerInside"
+                android:contentDescription="@string/power" android:background="@drawable/orange"/>
+        </LinearLayout>
+        <LinearLayout style="@style/Row">
+            <ImageView android:id="@+id/mute" style="@style/Tile"
+                android:src="@drawable/ic_mute" android:scaleType="centerInside"
+                android:contentDescription="@string/mute"/>
+        </LinearLayout>
+        <LinearLayout style="@style/Row">
+            <ImageView android:id="@+id/down" style="@style/Tile"
+                android:src="@drawable/ic_down" android:scaleType="centerInside"
+                android:contentDescription="@string/down"/>
+            <ImageView android:id="@+id/up" style="@style/Tile"
+                android:src="@drawable/ic_up" android:scaleType="centerInside"
+                android:contentDescription="@string/up"/>
+        </LinearLayout>
+    </LinearLayout>
+    <!-- The widget picker renders the layout without binding the list adapter. -->
+    <LinearLayout android:id="@+id/input_preview" android:layout_width="0dp" android:layout_weight="1"
+        android:layout_height="match_parent" android:layout_margin="2dp"
+        android:orientation="vertical" android:background="@drawable/tile">
+        <ImageView style="@style/Row" android:src="@drawable/ic_usb" android:scaleType="centerInside"/>
+        <ImageView style="@style/Row" android:src="@drawable/ic_hdmi" android:scaleType="centerInside"/>
+        <ImageView style="@style/Row" android:src="@drawable/ic_optical" android:scaleType="centerInside"/>
+    </LinearLayout>
+    <ListView android:id="@+id/inputs" android:layout_width="0dp" android:layout_weight="1"
+        android:visibility="gone"
+        android:layout_height="match_parent" android:layout_margin="2dp"
+        android:background="@drawable/tile" android:divider="@null" android:paddingVertical="2dp"
+        android:scrollbars="vertical" android:fadeScrollbars="false" android:scrollbarSize="2dp"
+        android:scrollbarThumbVertical="@drawable/orange" />
+</LinearLayout>

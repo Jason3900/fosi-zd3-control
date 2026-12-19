@@ -9,7 +9,7 @@ import java.util.concurrent.ArrayBlockingQueue;
 import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
-import java.util.function.Consumer;
+import java.util.function.IntConsumer;
 
 final class Infrared {
     private static final Handler main = new Handler(Looper.getMainLooper());
@@ -30,29 +30,29 @@ final class Infrared {
         }
     }
 
-    static void send(Context context, Key key, Consumer<String> done) {
+    static void send(Context context, Key key, IntConsumer done) {
         Context app = context.getApplicationContext();
         try {
             worker.execute(() -> {
-                String error = transmit(app, key);
+                int error = transmit(app, key);
                 main.post(() -> done.accept(error));
             });
         } catch (RejectedExecutionException busy) {
-            done.accept("请稍后再按");
+            done.accept(R.string.busy);
         }
     }
 
-    private static String transmit(Context app, Key key) {
+    private static int transmit(Context app, Key key) {
         ConsumerIrManager manager = emitter(app);
-        if (manager == null) return "未检测到红外发射器";
+        if (manager == null) return R.string.no_ir;
         try {
             long delay = nextAllowed - SystemClock.elapsedRealtime();
             if (delay > 0) SystemClock.sleep(delay);
             nextAllowed = SystemClock.elapsedRealtime() + 115;
             manager.transmit(Key.CARRIER_HZ, key.pattern());
-            return null;
+            return 0;
         } catch (RuntimeException failure) {
-            return "红外发送失败";
+            return R.string.ir_failed;
         }
     }
 }

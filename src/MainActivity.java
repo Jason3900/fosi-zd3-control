@@ -5,6 +5,7 @@ import android.app.AlertDialog;
 import android.appwidget.AppWidgetManager;
 import android.content.ActivityNotFoundException;
 import android.content.ComponentName;
+import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Build;
@@ -40,6 +41,10 @@ public final class MainActivity extends Activity {
 
     private int gap(int value) {
         return dp(value * spacing);
+    }
+
+    @Override protected void attachBaseContext(Context base) {
+        super.attachBaseContext(Build.VERSION.SDK_INT >= 33 ? base : Languages.localized(base));
     }
 
     @Override protected void onCreate(Bundle state) {
@@ -98,7 +103,11 @@ public final class MainActivity extends Activity {
         model.setGravity(Gravity.LEFT | Gravity.CENTER_VERTICAL);
         title.addView(model);
         header.addView(title, new LayoutParams(0, -2, 1));
-        header.addView(icon(Key.DISPLAY, R.drawable.ic_display, TILE), square(50, 0));
+        ImageButton language = button(R.string.language, R.drawable.ic_language, TILE);
+        language.setOnClickListener(v -> Languages.show(this));
+        language.setTooltipText(getString(R.string.language));
+        header.addView(language, square(50, 0));
+        header.addView(icon(Key.DISPLAY, R.drawable.ic_display, TILE), square(50, 12));
         header.addView(icon(Key.POWER, R.drawable.ic_power, ORANGE), square(50, 12));
         body.addView(header, new LayoutParams(-1, -2));
 
@@ -113,7 +122,9 @@ public final class MainActivity extends Activity {
         volume.setSlideListener(key -> send(key, volume));
         body.addView(volume, dialParams);
         status = text("", 12, GREY);
-        idleText = Infrared.emitter(this) == null ? "未检测到红外发射器" : "上下滑动圆盘，或长按 − / +";
+        status.setMaxLines(1);
+        status.setAutoSizeTextTypeUniformWithConfiguration(8, 12, 1, android.util.TypedValue.COMPLEX_UNIT_SP);
+        idleText = getString(Infrared.emitter(this) == null ? R.string.no_ir : R.string.volume_hint);
         resetStatus();
         body.addView(status, new LayoutParams(-1, dp(23)));
 
@@ -127,15 +138,17 @@ public final class MainActivity extends Activity {
         body.addView(player, block(52, 14));
 
         LinearLayout sources = row();
-        sources.addView(text("输入源", 13, GREY));
+        sources.addView(text(getString(R.string.inputs), 13, GREY));
         sources.addView(new Space(this), new LayoutParams(0, 0, 1));
-        sources.addView(text("左右滑动切换", 12, GREY));
+        sources.addView(text(getString(R.string.swipe), 12, GREY));
         body.addView(sources, block(22, 23));
         wheel = new InputWheel(this, input, key -> send(key, wheel));
         wheel.setBackground(surface(0xff1c1e21, 21));
         body.addView(wheel, block(84, 8));
 
         widget = text("", 13, GREY);
+        widget.setMaxLines(1);
+        widget.setAutoSizeTextTypeUniformWithConfiguration(8, 13, 1, android.util.TypedValue.COMPLEX_UNIT_SP);
         Drawable symbol = getDrawable(R.drawable.ic_widget).mutate();
         symbol.setTint(GREY);
         symbol.setBounds(0, 0, dp(17), dp(17));
@@ -190,13 +203,18 @@ public final class MainActivity extends Activity {
     }
 
     private ImageButton icon(Key key, int drawable, int background) {
+        ImageButton button = button(key.label, drawable, background);
+        button.setOnClickListener(view -> send(key, view));
+        return button;
+    }
+
+    private ImageButton button(int label, int drawable, int background) {
         ImageButton button = new ImageButton(this);
-        button.setContentDescription(key.label);
+        button.setContentDescription(getString(label));
         button.setImageResource(drawable);
         button.setScaleType(ImageView.ScaleType.FIT_CENTER);
         button.setPadding(dp(12), dp(12), dp(12), dp(12));
         button.setBackground(surface(background, 60));
-        button.setOnClickListener(view -> send(key, view));
         return button;
     }
 
@@ -212,7 +230,7 @@ public final class MainActivity extends Activity {
             if (request != lastRequest || isDestroyed() || isFinishing()) return;
             status.removeCallbacks(restore);
             status.setTextColor(ORANGE);
-            status.setText(error == null ? "已发送  ·  " + key.label : error);
+            status.setText(error == 0 ? getString(R.string.sent, getString(key.label)) : getString(error));
             status.postDelayed(restore, 1100);
         });
     }
@@ -275,7 +293,7 @@ public final class MainActivity extends Activity {
     }
 
     private void updateWidgetLabel(int count) {
-        widget.setText(count > 0 ? "已添加小组件 · 再添加一个" : "添加桌面小组件");
+        widget.setText(count > 0 ? R.string.another_widget : R.string.add_widget);
     }
 
     private void pinWidget() {
@@ -286,7 +304,7 @@ public final class MainActivity extends Activity {
         try {
             if (manager.isRequestPinAppWidgetSupported() && manager.requestPinAppWidget(name, null, null)) {
                 // Some launchers accept the request, then close without showing a confirmation.
-                widget.setText("等待桌面确认…");
+                widget.setText(R.string.wait_widget);
                 widget.postDelayed(checkPin, 1200);
                 return;
             }
@@ -304,22 +322,22 @@ public final class MainActivity extends Activity {
         countBeforePin = -1;
         updateWidgetLabel(count);
         if (added) {
-            Toast.makeText(this, "已添加，请在桌面有空位的页面查看", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, R.string.added, Toast.LENGTH_LONG).show();
         } else if (count == 0) {
             showWidgetHelp();
         } else {
-            Toast.makeText(this, "未添加新的小组件", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, R.string.not_added, Toast.LENGTH_SHORT).show();
         }
     }
 
     private void showWidgetHelp() {
         AlertDialog.Builder dialog = new AlertDialog.Builder(this)
-                .setTitle("未添加新的小组件")
-                .setNegativeButton("关闭", null);
-        String manual = "也可以长按桌面空白处，在小部件中找到「ZD3 遥控」，拖到有 4 × 2 空位的页面。";
+                .setTitle(R.string.not_added)
+                .setNegativeButton(R.string.close, null);
+        String manual = getString(R.string.manual, getString(R.string.app_name));
         if ("Xiaomi".equalsIgnoreCase(Build.MANUFACTURER)) {
-            dialog.setMessage("如果没有出现添加确认框，请在「其他权限」中将「桌面快捷方式」设为「始终允许」，再返回重试。\n\n" + manual);
-            dialog.setPositiveButton("打开权限设置", (d, which) -> openWidgetSettings());
+            dialog.setMessage(getString(R.string.xiaomi) + "\n\n" + manual);
+            dialog.setPositiveButton(R.string.settings, (d, which) -> openWidgetSettings());
         } else {
             dialog.setMessage(manual);
         }

@@ -1,0 +1,34 @@
+<resources>
+    <string name="app_name">Telecomando ZD3</string>
+    <string name="language">Lingua</string>
+    <string name="system_language">Lingua di sistema</string>
+    <string name="inputs">Ingresso</string>
+    <string name="swipe">Scorri per cambiare</string>
+    <string name="volume_hint">Scorri in verticale o tieni premuto − / +</string>
+    <string name="sent">Inviato · %1$s</string>
+    <string name="no_ir">Nessun emettitore a infrarossi rilevato</string>
+    <string name="ir_failed">Invio a infrarossi non riuscito</string>
+    <string name="busy">Riprova tra poco</string>
+    <string name="power">Accensione</string>
+    <string name="mute">Muto</string>
+    <string name="up">Volume +</string>
+    <string name="down">Volume −</string>
+    <string name="play">Riproduci / pausa</string>
+    <string name="previous">Brano precedente</string>
+    <string name="next">Brano successivo</string>
+    <string name="display">Display</string>
+    <string name="optical">Ottico</string>
+    <string name="coax">Coassiale</string>
+    <string name="bt">Bluetooth</string>
+    <string name="open">Apri telecomando</string>
+    <string name="add_widget">Aggiungi widget alla schermata Home</string>
+    <string name="another_widget">Aggiungi un altro widget</string>
+    <string name="wait_widget">In attesa di conferma…</string>
+    <string name="added">Widget aggiunto. Controlla la schermata Home.</string>
+    <string name="not_added">Widget non aggiunto</string>
+    <string name="close">Chiudi</string>
+    <string name="settings">Autorizzazioni</string>
+    <string name="widget_description">Accensione, volume, muto e cinque ingressi. Tocca ZD3 per aprire il telecomando.</string>
+    <string name="manual">Tieni premuto uno spazio vuoto nella schermata Home. In Widget, trascina “%1$s” in uno spazio libero di 2 × 2 caselle.</string>
+    <string name="xiaomi">Se non appare la conferma, apri Altre autorizzazioni, seleziona Consenti sempre per i collegamenti alla schermata Home e riprova.</string>
+</resources>

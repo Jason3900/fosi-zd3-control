@@ -1,0 +1,34 @@
+<resources>
+    <string name="app_name">ZD3 Fernbedienung</string>
+    <string name="language">Sprache</string>
+    <string name="system_language">Systemstandard</string>
+    <string name="inputs">Eingang</string>
+    <string name="swipe">Zum Wechseln wischen</string>
+    <string name="volume_hint">Vertikal wischen oder − / + gedrückt halten</string>
+    <string name="sent">Gesendet · %1$s</string>
+    <string name="no_ir">Kein IR-Sender erkannt</string>
+    <string name="ir_failed">IR-Übertragung fehlgeschlagen</string>
+    <string name="busy">Bitte kurz warten</string>
+    <string name="power">Ein / Aus</string>
+    <string name="mute">Stumm</string>
+    <string name="up">Lautstärke +</string>
+    <string name="down">Lautstärke −</string>
+    <string name="play">Wiedergabe / Pause</string>
+    <string name="previous">Vorheriger Titel</string>
+    <string name="next">Nächster Titel</string>
+    <string name="display">Display</string>
+    <string name="optical">Optisch</string>
+    <string name="coax">Koax</string>
+    <string name="bt">Bluetooth</string>
+    <string name="open">Fernbedienung öffnen</string>
+    <string name="add_widget">Widget hinzufügen</string>
+    <string name="another_widget">Weiteres Widget hinzufügen</string>
+    <string name="wait_widget">Bestätigung ausstehend…</string>
+    <string name="added">Widget hinzugefügt. Siehe Startbildschirm.</string>
+    <string name="not_added">Kein Widget hinzugefügt</string>
+    <string name="close">Schließen</string>
+    <string name="settings">Berechtigungen</string>
+    <string name="widget_description">Ein/Aus, Lautstärke, Stummschaltung und fünf Eingänge. Auf ZD3 tippen, um die Fernbedienung zu öffnen.</string>
+    <string name="manual">Eine freie Stelle auf dem Startbildschirm gedrückt halten. Unter „Widgets“ das Widget „%1$s“ auf eine freie Fläche von 2 × 2 Feldern ziehen.</string>
+    <string name="xiaomi">Wenn keine Abfrage erscheint, unter „Weitere Berechtigungen“ die Option „Startbildschirmverknüpfungen“ auf „Immer zulassen“ setzen und erneut versuchen.</string>
+</resources>

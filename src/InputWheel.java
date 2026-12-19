@@ -13,8 +13,8 @@ import android.widget.TextView;
 import java.util.function.Consumer;
 
 final class InputWheel extends FrameLayout {
-    private static final Key[] INPUTS = {Key.USB, Key.HDMI, Key.OPTICAL, Key.COAX, Key.BT};
-    private static final int[] ICONS = {R.drawable.ic_usb, R.drawable.ic_hdmi, R.drawable.ic_optical,
+    static final Key[] INPUTS = {Key.USB, Key.HDMI, Key.OPTICAL, Key.COAX, Key.BT};
+    static final int[] ICONS = {R.drawable.ic_usb, R.drawable.ic_hdmi, R.drawable.ic_optical,
             R.drawable.ic_coax, R.drawable.ic_bt};
     private final Consumer<Key> send;
     private final float density;
@@ -39,12 +39,13 @@ final class InputWheel extends FrameLayout {
             Key key = INPUTS[i];
             TextView tile = new TextView(context);
             tile.setGravity(Gravity.CENTER);
-            tile.setText(key == Key.HDMI ? "HDMI" : key.label);
+            tile.setText(key == Key.HDMI ? "HDMI" : context.getString(key.label));
             tile.setTextSize(12);
             tile.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-            tile.setContentDescription(key.label);
+            tile.setContentDescription(context.getString(key.label));
             tile.setIncludeFontPadding(false);
             tile.setSingleLine();
+            tile.setAutoSizeTextTypeUniformWithConfiguration(8, 12, 1, android.util.TypedValue.COMPLEX_UNIT_SP);
             Drawable icon = context.getDrawable(ICONS[i]).mutate();
             int size = Math.round(26 * density);
             icon.setBounds(0, 0, size, size);

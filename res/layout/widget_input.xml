@@ -1,0 +1,3 @@
+<ImageView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/input" android:layout_width="match_parent" android:layout_height="42dp"
+    android:scaleType="centerInside" android:foreground="?android:attr/selectableItemBackground" />

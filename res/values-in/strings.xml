@@ -1,0 +1,34 @@
+<resources>
+    <string name="app_name">Remote ZD3</string>
+    <string name="language">Bahasa</string>
+    <string name="system_language">Bahasa sistem</string>
+    <string name="inputs">Input</string>
+    <string name="swipe">Geser untuk beralih</string>
+    <string name="volume_hint">Geser ke atas atau bawah, atau tahan − / +</string>
+    <string name="sent">Terkirim · %1$s</string>
+    <string name="no_ir">Pemancar inframerah tidak terdeteksi</string>
+    <string name="ir_failed">Gagal mengirim sinyal inframerah</string>
+    <string name="busy">Coba lagi sebentar lagi</string>
+    <string name="power">Daya</string>
+    <string name="mute">Senyap</string>
+    <string name="up">Volume +</string>
+    <string name="down">Volume −</string>
+    <string name="play">Putar / jeda</string>
+    <string name="previous">Lagu sebelumnya</string>
+    <string name="next">Lagu berikutnya</string>
+    <string name="display">Layar</string>
+    <string name="optical">Optik</string>
+    <string name="coax">Koaksial</string>
+    <string name="bt">Bluetooth</string>
+    <string name="open">Buka remote</string>
+    <string name="add_widget">Tambahkan widget ke layar utama</string>
+    <string name="another_widget">Tambahkan widget lain</string>
+    <string name="wait_widget">Menunggu konfirmasi…</string>
+    <string name="added">Widget ditambahkan. Periksa layar utama.</string>
+    <string name="not_added">Widget tidak ditambahkan</string>
+    <string name="close">Tutup</string>
+    <string name="settings">Buka izin</string>
+    <string name="widget_description">Daya, volume, senyap, dan lima input. Ketuk ZD3 untuk membuka remote.</string>
+    <string name="manual">Sentuh lama area kosong di layar utama. Buka Widget dan seret “%1$s” ke ruang kosong berukuran 2 × 2.</string>
+    <string name="xiaomi">Jika konfirmasi tidak muncul, buka Izin lainnya, pilih Selalu izinkan untuk pintasan layar utama, lalu coba lagi.</string>
+</resources>

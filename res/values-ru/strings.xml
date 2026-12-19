@@ -1,0 +1,34 @@
+<resources>
+    <string name="app_name">Пульт ZD3</string>
+    <string name="language">Язык</string>
+    <string name="system_language">Язык системы</string>
+    <string name="inputs">Вход</string>
+    <string name="swipe">Смахните для выбора</string>
+    <string name="volume_hint">Проведите вверх или вниз либо удерживайте − / +</string>
+    <string name="sent">Отправлено · %1$s</string>
+    <string name="no_ir">ИК-передатчик не обнаружен</string>
+    <string name="ir_failed">Ошибка передачи ИК-сигнала</string>
+    <string name="busy">Повторите попытку чуть позже</string>
+    <string name="power">Питание</string>
+    <string name="mute">Без звука</string>
+    <string name="up">Громкость +</string>
+    <string name="down">Громкость −</string>
+    <string name="play">Воспроизведение / пауза</string>
+    <string name="previous">Предыдущий трек</string>
+    <string name="next">Следующий трек</string>
+    <string name="display">Дисплей</string>
+    <string name="optical">Оптика</string>
+    <string name="coax">Коакс.</string>
+    <string name="bt">Bluetooth</string>
+    <string name="open">Открыть пульт</string>
+    <string name="add_widget">Добавить виджет на главный экран</string>
+    <string name="another_widget">Добавить ещё один виджет</string>
+    <string name="wait_widget">Ожидание подтверждения…</string>
+    <string name="added">Виджет добавлен на главный экран.</string>
+    <string name="not_added">Виджет не добавлен</string>
+    <string name="close">Закрыть</string>
+    <string name="settings">Разрешения</string>
+    <string name="widget_description">Питание, громкость, отключение звука и пять входов. Нажмите ZD3, чтобы открыть пульт.</string>
+    <string name="manual">Нажмите и удерживайте свободное место на главном экране. В списке виджетов найдите «%1$s» и перетащите его на свободное место размером 2 × 2.</string>
+    <string name="xiaomi">Если запрос не появился, в разделе «Другие разрешения» выберите «Всегда разрешать» для ярлыков на главном экране и повторите попытку.</string>
+</resources>

@@ -1,0 +1,34 @@
+<resources>
+    <string name="app_name">Télécommande ZD3</string>
+    <string name="language">Langue</string>
+    <string name="system_language">Langue du système</string>
+    <string name="inputs">Entrée</string>
+    <string name="swipe">Balayer pour changer</string>
+    <string name="volume_hint">Balayez verticalement ou maintenez − / +</string>
+    <string name="sent">Envoyé · %1$s</string>
+    <string name="no_ir">Aucun émetteur infrarouge détecté</string>
+    <string name="ir_failed">Échec de l’envoi infrarouge</string>
+    <string name="busy">Réessayez dans un instant</string>
+    <string name="power">Marche / arrêt</string>
+    <string name="mute">Muet</string>
+    <string name="up">Volume +</string>
+    <string name="down">Volume −</string>
+    <string name="play">Lecture / pause</string>
+    <string name="previous">Piste précédente</string>
+    <string name="next">Piste suivante</string>
+    <string name="display">Écran</string>
+    <string name="optical">Optique</string>
+    <string name="coax">Coaxial</string>
+    <string name="bt">Bluetooth</string>
+    <string name="open">Ouvrir la télécommande</string>
+    <string name="add_widget">Ajouter le widget à l’accueil</string>
+    <string name="another_widget">Ajouter un autre widget</string>
+    <string name="wait_widget">En attente de confirmation…</string>
+    <string name="added">Widget ajouté. Vérifiez l’écran d’accueil.</string>
+    <string name="not_added">Widget non ajouté</string>
+    <string name="close">Fermer</string>
+    <string name="settings">Autorisations</string>
+    <string name="widget_description">Marche/arrêt, volume, mode muet et cinq entrées. Touchez ZD3 pour ouvrir la télécommande.</string>
+    <string name="manual">Appuyez longuement sur une zone vide de l’écran d’accueil. Dans Widgets, faites glisser « %1$s » vers un espace libre de 2 × 2 cases.</string>
+    <string name="xiaomi">Si aucune confirmation ne s’affiche, ouvrez Autres autorisations, choisissez Toujours autoriser pour les raccourcis de l’écran d’accueil, puis réessayez.</string>
+</resources>

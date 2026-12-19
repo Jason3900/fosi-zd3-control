@@ -1,0 +1,34 @@
+<resources>
+    <string name="app_name">Controle ZD3</string>
+    <string name="language">Idioma</string>
+    <string name="system_language">Idioma do sistema</string>
+    <string name="inputs">Entrada</string>
+    <string name="swipe">Deslize para alternar</string>
+    <string name="volume_hint">Deslize na vertical ou mantenha − / + pressionado</string>
+    <string name="sent">Enviado · %1$s</string>
+    <string name="no_ir">Nenhum emissor infravermelho detectado</string>
+    <string name="ir_failed">Falha no envio por infravermelho</string>
+    <string name="busy">Tente novamente em instantes</string>
+    <string name="power">Ligar / desligar</string>
+    <string name="mute">Mudo</string>
+    <string name="up">Volume +</string>
+    <string name="down">Volume −</string>
+    <string name="play">Reproduzir / pausar</string>
+    <string name="previous">Faixa anterior</string>
+    <string name="next">Próxima faixa</string>
+    <string name="display">Tela</string>
+    <string name="optical">Óptica</string>
+    <string name="coax">Coaxial</string>
+    <string name="bt">Bluetooth</string>
+    <string name="open">Abrir controle</string>
+    <string name="add_widget">Adicionar widget à tela inicial</string>
+    <string name="another_widget">Adicionar outro widget</string>
+    <string name="wait_widget">Aguardando confirmação…</string>
+    <string name="added">Widget adicionado. Veja a tela inicial.</string>
+    <string name="not_added">Widget não adicionado</string>
+    <string name="close">Fechar</string>
+    <string name="settings">Permissões</string>
+    <string name="widget_description">Energia, volume, modo mudo e cinco entradas. Toque em ZD3 para abrir o controle.</string>
+    <string name="manual">Toque e segure uma área vazia da tela inicial. Em Widgets, arraste “%1$s” para um espaço livre de 2 × 2.</string>
+    <string name="xiaomi">Se a confirmação não aparecer, abra Outras permissões, selecione Sempre permitir para os atalhos da tela inicial e tente novamente.</string>
+</resources>

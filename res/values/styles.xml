@@ -7,5 +7,4 @@
         <item name="android:fontFamily">sans</item>
     </style>
     <color name="launcher_bg">#17181A</color>
-    <string name="widget_description">电源、音量、静音和五路输入。轻触 ZD3 打开完整遥控器。</string>
 </resources>

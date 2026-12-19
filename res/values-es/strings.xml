@@ -1,0 +1,34 @@
+<resources>
+    <string name="app_name">Mando ZD3</string>
+    <string name="language">Idioma</string>
+    <string name="system_language">Idioma del sistema</string>
+    <string name="inputs">Entrada</string>
+    <string name="swipe">Desliza para cambiar</string>
+    <string name="volume_hint">Desliza arriba o abajo o mantén pulsado − / +</string>
+    <string name="sent">Enviado · %1$s</string>
+    <string name="no_ir">No se detectó un emisor de infrarrojos</string>
+    <string name="ir_failed">Error al enviar la señal de infrarrojos</string>
+    <string name="busy">Inténtalo de nuevo en un momento</string>
+    <string name="power">Encendido</string>
+    <string name="mute">Silencio</string>
+    <string name="up">Volumen +</string>
+    <string name="down">Volumen −</string>
+    <string name="play">Reproducir / pausar</string>
+    <string name="previous">Pista anterior</string>
+    <string name="next">Pista siguiente</string>
+    <string name="display">Pantalla</string>
+    <string name="optical">Óptica</string>
+    <string name="coax">Coaxial</string>
+    <string name="bt">Bluetooth</string>
+    <string name="open">Abrir mando</string>
+    <string name="add_widget">Añadir widget a la pantalla de inicio</string>
+    <string name="another_widget">Añadir otro widget</string>
+    <string name="wait_widget">Esperando confirmación…</string>
+    <string name="added">Widget añadido. Mira la pantalla de inicio.</string>
+    <string name="not_added">No se añadió el widget</string>
+    <string name="close">Cerrar</string>
+    <string name="settings">Abrir permisos</string>
+    <string name="widget_description">Encendido, volumen, silencio y cinco entradas. Toca ZD3 para abrir el mando.</string>
+    <string name="manual">Mantén pulsado un espacio vacío en la pantalla de inicio. En Widgets, arrastra «%1$s» a un espacio libre de 2 × 2.</string>
+    <string name="xiaomi">Si no aparece la confirmación, ve a Otros permisos, selecciona Permitir siempre en Accesos directos de la pantalla de inicio y vuelve a intentarlo.</string>
+</resources>
