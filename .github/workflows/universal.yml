@@ -56,5 +56,14 @@ jobs:
             exit 1
           fi
           gh release create "v$version" "$apk" "$apk.sha256" \
-            --target "$source_commit" --title "ZD3 遥控 v$version" \
-            --notes "下载 **$apk** 安装。适用于 Android 8.0 及以上、支持系统红外发射接口的手机。无需选择 CPU 架构。首次使用可对准 ZD3，轻点右上方的显示屏按钮测试。"
+            --target "$source_commit" --title "ZD3 Remote v$version" --notes-file - <<EOF
+          ## Installation
+
+          Download **$apk** from **Assets** and open it on your phone. The same APK works across CPU architectures.
+
+          You need Android 8.0 or later and a built-in infrared (IR) emitter that apps can access through Android's system API.
+
+          ## Quick test
+
+          Turn on the ZD3 and point your phone's IR emitter at its front panel. Tap the display icon next to the power button in the app. The ZD3's screen should turn on or off.
+          EOF
