@@ -1,27 +1,67 @@
-# ZD3 遥控 1.2
+# ZD3 遥控
 
-Android 原生 Java 应用，最低 Android 8.0。仅需 TRANSMIT_IR 权限。使用 Android ConsumerIrManager 调用硬件，按键在本机执行。
+用安卓手机的红外发射器控制 **Fosi Audio ZD3**。在圆盘上滑动调节音量，转动图标滚轮切换五路输入，也可以直接从桌面小组件操作。
 
-## 操作
+**[下载最新版 APK](https://github.com/Jason3900/fosi-zd3-control/releases/latest)** · [所有版本](https://github.com/Jason3900/fosi-zd3-control/releases) · [反馈问题](https://github.com/Jason3900/fosi-zd3-control/issues)
 
-圆盘上的 − 和 + 可单击或长按。盘面上滑增大音量，下滑减小，点中心静音。红外通信单向，界面只提示刚发出的命令。滚轮初次居中 USB，首次打开不会发送命令。滑动滚轮后在停稳时切换，点图标可直接发送，包括已居中的图标。桌面小组件使用点按快捷键，点 ZD3 打开应用。
+<p align="center">
+  <img src="docs/remote.png" width="244" alt="ZD3 遥控主界面，包含音量圆盘、播放按键和五路输入滚轮">
+  &nbsp;&nbsp;
+  <img src="docs/widget.png" width="299" alt="Android 桌面上的 ZD3 遥控小组件，提供音量、电源和五路输入快捷键">
+</p>
 
-## 小米桌面
+## 安装与首次使用
 
-添加请求发出后，应用会在回到前台时核对小组件实例数量。首次添加失败时，可从提示进入小米权限管理，在「其他权限」中允许「桌面快捷方式」并返回重试。当前页放不下 4 × 2 小组件时，系统可能将它放在后面的空白页。
+- **手机**需要运行 Android 8.0 或更高版本，配备红外发射器，并允许应用通过 Android 系统接口调用。已在 Xiaomi 17 上实测。
+- **安装包**为 Universal APK。打开下载页，在 **Assets** 中选择以 `-universal.apk` 结尾的文件，各种 CPU 架构使用同一个安装包。
+- **首次测试**时，将手机的红外发射端对准已开机的 ZD3，轻点右上方的显示屏图标。观察 ZD3 屏幕是否切换，即可确认方向和距离。
 
-## 红外码
+遥控通过红外完成，安装后即可离线使用。滚轮中的「蓝牙」用于将 ZD3 切换到蓝牙输入。
 
-采用社区实录的 Flipper-IRDB ZD3 码表，文件版本 Git blob 84224e24832ad1457830d8ec176a7bc662b05a79。
+## 操作指南
 
-https://github.com/Lucaslhm/Flipper-IRDB/blob/main/Audio_and_Video_Receivers/Fosi_Audio/Fosi_Audio_ZD3.ir
+| 功能 | 操作 |
+| --- | --- |
+| 调节音量 | 在圆盘上向上滑动增大音量，向下滑动减小音量。点按 − / + 微调，长按连续调节。 |
+| 静音 | 轻点圆盘中心，再点一次恢复。 |
+| 切换输入 | 左右滑动滚轮，停稳后切换到居中的输入。也可直接点按 USB、HDMI ARC、光纤、同轴或蓝牙图标。 |
+| 控制播放 | 使用圆盘下方的上一曲、播放 / 暂停、下一曲。响应取决于当前输入和播放设备。 |
+| 电源与显示 | 右上角的橙色按键切换电源，旁边的显示屏按键控制屏幕。 |
 
-NECext，38 kHz。每个字节低位先发，地址 FA 01，后接命令及反码。src/Key.java 定义波形，test/KeyTest.java 逐位解码并与全部 13 组记录比对。test/SlideTest.java 检查手势、限速、反向和松手行为。
+**音量和输入状态以 ZD3 为准。** 红外是单向通信，「已发送」表示手机已发出指令。首次打开时滚轮默认居中 USB，只有操作滚轮才会切换输入。
 
-## 离线构建
+## 桌面小组件
 
-本版用 Windows、Python 3、JDK 25、Android SDK Platform 36 和 Build Tools 36.0.0 构建。通过 JAVA_HOME 和 ANDROID_SDK_ROOT 指定本机工具。脚本也会尝试 Android Studio 自带 JBR 和默认 SDK 路径。
+在应用底部点「添加桌面小组件」，按桌面提示确认。也可以长按桌面空白处，打开小组件列表，把「ZD3 遥控」拖到有 **4 × 2** 空位的页面。
 
-在源码根目录执行 `python build.py` 运行测试、编译、对齐、调试签名和验签，产物为 build/ZD3.apk。优先使用本机标准 Android 调试签名，若缺失则在项目内生成调试密钥。覆盖安装需要相同签名。
+小组件上排提供音量、静音和电源按键，下排直接选择五路输入。点左上角的 **ZD3** 可打开完整遥控器。
 
-实机测试建议先用显示屏开关验证遥控距离和方向，再单击音量减，最后验证各输入和连续调节。
+### 常见问题
+
+**小米手机点添加后没有弹窗？**
+
+在应用提示中点「打开权限设置」，进入「其他权限」，将「桌面快捷方式」设为「始终允许」，返回后再试。若应用提示已添加，请查看其他桌面页。
+
+**提示「未检测到红外发射器」？**
+
+请先确认手机型号配有红外发射器。若厂商仅允许自带遥控应用访问硬件，系统也可能向本应用报告设备不可用。
+
+**提示「已发送」，但 ZD3 没有响应？**
+
+让手机红外发射端靠近并正对 ZD3 前面板，检查手机壳或其他物体是否遮挡发射端，再用显示屏按键测试。若仍有问题，请在 [Issues](https://github.com/Jason3900/fosi-zd3-control/issues) 中附上手机型号、系统版本、应用版本和出现问题的按键。
+
+## 权限与隐私
+
+应用仅声明 `android.permission.TRANSMIT_IR`，用于发送红外信号。所有按键和手势均在本机处理。应用无需联网或登录，不收集个人数据。小米桌面的快捷方式授权仅用于添加小组件。
+
+## 红外协议与致谢
+
+采用 **NECext** 协议，载波为 **38 kHz**，地址字节为 `FA 01`。13 个按键的指令值参考社区维护的 [Flipper-IRDB · Fosi Audio ZD3 码表](https://github.com/Lucaslhm/Flipper-IRDB/blob/main/Audio_and_Video_Receivers/Fosi_Audio/Fosi_Audio_ZD3.ir)，该项目采用 [CC0 1.0](https://github.com/Lucaslhm/Flipper-IRDB/blob/main/LICENSE)。
+
+[构建与发布说明](docs/build.md) · [GitHub Actions](https://github.com/Jason3900/fosi-zd3-control/actions/workflows/universal.yml) · [按键定义](src/Key.java)
+
+## 版权与许可
+
+© 2026 Jason3900。项目原创代码及界面资源保留所有权利，尚未授予开源许可。如需修改后分发或在其他项目中复用，请先联系作者。
+
+本项目由社区独立开发，与 Fosi Audio 无隶属关系。产品名称及商标归各自权利人所有。

@@ -8,6 +8,8 @@
 
 执行 `python build.py --unsigned` 可仅构建到 `build/aligned.apk`。该文件用于比对，安装前需要签名。
 
+红外测试依据的 [ZD3 码表](https://github.com/Lucaslhm/Flipper-IRDB/blob/main/Audio_and_Video_Receivers/Fosi_Audio/Fosi_Audio_ZD3.ir) 的 Git blob 为 `84224e24832ad1457830d8ec176a7bc662b05a79`。每帧依次发送地址字节 `FA 01`、命令及其反码，各字节低位先发。
+
 ## 维护者发布
 
 `main` 的推送和面向 `main` 的拉取请求会在 GitHub 托管的 Ubuntu runner 上自动测试并编译。发布前在主分支更新 `AndroidManifest.xml` 的版本名和版本号，提交并推送。确认本地工作区干净，使用与 v1.2 相同的签名证书。
