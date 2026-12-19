@@ -1,67 +1,69 @@
-# ZD3 遥控
+# ZD3 Remote for Android
 
-用安卓手机的红外发射器控制 **Fosi Audio ZD3**。在圆盘上滑动调节音量，转动图标滚轮切换五路输入，也可以直接从桌面小组件操作。
+**English** · [简体中文](README.zh-CN.md)
 
-**[下载最新版 APK](https://github.com/Jason3900/fosi-zd3-control/releases/latest)** · [所有版本](https://github.com/Jason3900/fosi-zd3-control/releases) · [反馈问题](https://github.com/Jason3900/fosi-zd3-control/issues)
+Control your **Fosi Audio ZD3** with your phone’s infrared emitter. Swipe the volume dial, scroll through five inputs, or use the home screen widget for quick access.
+
+**[Download the latest APK](https://github.com/Jason3900/fosi-zd3-control/releases/latest)** · [All releases](https://github.com/Jason3900/fosi-zd3-control/releases) · [Report an issue](https://github.com/Jason3900/fosi-zd3-control/issues)
 
 <p align="center">
-  <img src="docs/remote.png" width="244" alt="ZD3 遥控主界面，包含音量圆盘、播放按键和五路输入滚轮">
+  <img src="docs/remote.png" width="244" alt="ZD3 Remote with a volume dial, playback controls, and an input selector">
   &nbsp;&nbsp;
-  <img src="docs/widget.png" width="299" alt="Android 桌面上的 ZD3 遥控小组件，提供音量、电源和五路输入快捷键">
+  <img src="docs/widget.png" width="299" alt="Android home screen widget with volume, mute, power, and five input buttons">
 </p>
 
-## 安装与首次使用
+## Get started
 
-- **手机**需要运行 Android 8.0 或更高版本，配备红外发射器，并允许应用通过 Android 系统接口调用。已在 Xiaomi 17 上实测。
-- **安装包**为 Universal APK。打开下载页，在 **Assets** 中选择以 `-universal.apk` 结尾的文件，各种 CPU 架构使用同一个安装包。
-- **首次测试**时，将手机的红外发射端对准已开机的 ZD3，轻点右上方的显示屏图标。观察 ZD3 屏幕是否切换，即可确认方向和距离。
+1. **Check your phone.** You need Android 8.0 or later and an IR emitter accessible to apps through Android’s system API. The remote has been tested on a Xiaomi 17.
+2. **Install the APK.** Under **Assets** on the release page, download and open the file ending in `-universal.apk`. The same APK works across CPU architectures.
+3. **Test the connection.** Turn on the ZD3, point your phone’s IR emitter at its front panel, and tap the display icon next to the orange power button. The ZD3’s screen should toggle on or off.
 
-遥控通过红外完成，安装后即可离线使用。滚轮中的「蓝牙」用于将 ZD3 切换到蓝牙输入。
+The app works offline. Its interface is in Simplified Chinese. The Bluetooth icon on the input selector switches the ZD3 to its Bluetooth input.
 
-## 操作指南
+## Controls
 
-| 功能 | 操作 |
+| Function | How to use it |
 | --- | --- |
-| 调节音量 | 在圆盘上向上滑动增大音量，向下滑动减小音量。点按 − / + 微调，长按连续调节。 |
-| 静音 | 轻点圆盘中心，再点一次恢复。 |
-| 切换输入 | 左右滑动滚轮，停稳后切换到居中的输入。也可直接点按 USB、HDMI ARC、光纤、同轴或蓝牙图标。 |
-| 控制播放 | 使用圆盘下方的上一曲、播放 / 暂停、下一曲。响应取决于当前输入和播放设备。 |
-| 电源与显示 | 右上角的橙色按键切换电源，旁边的显示屏按键控制屏幕。 |
+| Volume | Swipe up or down on the dial. Tap − or + for a single step, or hold for continuous adjustment. |
+| Mute | Tap the center of the dial to mute. Tap again to restore sound. |
+| Input | Swipe left or right. The ZD3 switches to the centered input when the wheel stops. You can also tap USB, HDMI ARC, optical, coaxial, or Bluetooth directly. |
+| Playback | Use the previous, play/pause, and next buttons below the dial. Support depends on the input and playback device. |
+| Power and display | Tap the orange button to toggle power or the adjacent display icon to toggle the screen. |
 
-**音量和输入状态以 ZD3 为准。** 红外是单向通信，「已发送」表示手机已发出指令。首次打开时滚轮默认居中 USB，只有操作滚轮才会切换输入。
+**Check the ZD3 for the current volume and input.** Infrared communication is one-way. “已发送” (Sent) means your phone sent a command. The wheel starts on USB and sends an input command only when you interact with it.
 
-## 桌面小组件
+## Home screen widget
 
-在应用底部点「添加桌面小组件」，按桌面提示确认。也可以长按桌面空白处，打开小组件列表，把「ZD3 遥控」拖到有 **4 × 2** 空位的页面。
+Tap **添加桌面小组件** (Add home screen widget) at the bottom of the app and confirm the launcher prompt. You can also press and hold an empty area on your home screen, open **Widgets**, and drag **ZD3 遥控** into a free **4 × 2** space.
 
-小组件上排提供音量、静音和电源按键，下排直接选择五路输入。点左上角的 **ZD3** 可打开完整遥控器。
+The top row controls volume, mute, and power. The bottom row selects an input. Tap **ZD3** in the upper left to open the full remote.
 
-### 常见问题
+## Troubleshooting
 
-**小米手机点添加后没有弹窗？**
+**Why does my Xiaomi phone skip the widget confirmation prompt?**
 
-在应用提示中点「打开权限设置」，进入「其他权限」，将「桌面快捷方式」设为「始终允许」，返回后再试。若应用提示已添加，请查看其他桌面页。
+Tap **打开权限设置** (Open permission settings) in the app’s dialog. Under **其他权限** (Other permissions), set **桌面快捷方式** (Home screen shortcuts) to **始终允许** (Always allow), then try again. If the app reports success, check your other home screen pages.
 
-**提示「未检测到红外发射器」？**
+**What does “未检测到红外发射器” (No IR emitter detected) mean?**
 
-请先确认手机型号配有红外发射器。若厂商仅允许自带遥控应用访问硬件，系统也可能向本应用报告设备不可用。
+Check whether your phone model includes an IR emitter. Some manufacturers restrict access to their own remote app, so Android may report the emitter as unavailable to other apps.
 
-**提示「已发送」，但 ZD3 没有响应？**
+**Why does the app show “已发送” (Sent) while the ZD3 stays unresponsive?**
 
-让手机红外发射端靠近并正对 ZD3 前面板，检查手机壳或其他物体是否遮挡发射端，再用显示屏按键测试。若仍有问题，请在 [Issues](https://github.com/Jason3900/fosi-zd3-control/issues) 中附上手机型号、系统版本、应用版本和出现问题的按键。
+Move closer, aim directly at the ZD3’s front panel, and check that your phone case or another object is clear of the emitter. Test again with the display button. If the problem persists, include your phone model, Android version, app version, and the affected buttons in an [issue](https://github.com/Jason3900/fosi-zd3-control/issues).
 
-## 权限与隐私
+## Permissions and privacy
 
-应用仅声明 `android.permission.TRANSMIT_IR`，用于发送红外信号。所有按键和手势均在本机处理。应用无需联网或登录，不收集个人数据。小米桌面的快捷方式授权仅用于添加小组件。
+The app requests only `android.permission.TRANSMIT_IR` to send infrared signals. It processes all taps and gestures on your phone, works without an account or internet access, and collects no personal data. Xiaomi’s home screen shortcut permission is used only to add the widget.
 
-## 红外协议与致谢
+## IR protocol and credits
 
-采用 **NECext** 协议，载波为 **38 kHz**，地址字节为 `FA 01`。13 个按键的指令值参考社区维护的 [Flipper-IRDB · Fosi Audio ZD3 码表](https://github.com/Lucaslhm/Flipper-IRDB/blob/main/Audio_and_Video_Receivers/Fosi_Audio/Fosi_Audio_ZD3.ir)，该项目采用 [CC0 1.0](https://github.com/Lucaslhm/Flipper-IRDB/blob/main/LICENSE)。
+The remote uses **NECext** at **38 kHz** with address bytes `FA 01`. The 13 command codes come from the community-maintained [Flipper-IRDB entry for the Fosi Audio ZD3](https://github.com/Lucaslhm/Flipper-IRDB/blob/main/Audio_and_Video_Receivers/Fosi_Audio/Fosi_Audio_ZD3.ir), available under [CC0 1.0](https://github.com/Lucaslhm/Flipper-IRDB/blob/main/LICENSE).
 
-[构建与发布说明](docs/build.md) · [GitHub Actions](https://github.com/Jason3900/fosi-zd3-control/actions/workflows/universal.yml) · [按键定义](src/Key.java)
+[Build and release guide (Chinese)](docs/build.md) · [GitHub Actions](https://github.com/Jason3900/fosi-zd3-control/actions/workflows/universal.yml) · [Command definitions](src/Key.java)
 
-## 版权与许可
+## License
 
-© 2026 Jason3900。本项目的原创代码及界面资源采用 [MIT 许可证](LICENSE)。你可以使用、修改和分发，包括用于商业项目。分发软件副本或其重要部分时，请保留版权声明和许可声明。
+© 2026 Jason3900. The project’s original code and UI assets are available under the [MIT License](LICENSE). You may use, modify, and distribute them, including commercially. Include the copyright and permission notices in all copies or substantial portions of the software.
 
-本项目由社区独立开发，与 Fosi Audio 无隶属关系。产品名称及商标归各自权利人所有。
+This independent community project is unaffiliated with Fosi Audio. Product names and trademarks belong to their respective owners.
