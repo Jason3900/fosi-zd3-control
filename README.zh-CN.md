@@ -1,5 +1,13 @@
 # ZD3 遥控
 
+[![最新版本](https://img.shields.io/github/v/release/Jason3900/fosi-zd3-control?logo=github&color=1677D2)](https://github.com/Jason3900/fosi-zd3-control/releases/latest)
+[![发布文件下载量](https://img.shields.io/github/downloads/Jason3900/fosi-zd3-control/total?color=00897B)](https://github.com/Jason3900/fosi-zd3-control/releases)
+[![Android 8.0 及以上](https://img.shields.io/badge/Android-8.0%2B-27874B?logo=android&logoColor=white)](#安装与首次使用)
+[![构建状态](https://img.shields.io/github/actions/workflow/status/Jason3900/fosi-zd3-control/universal.yml?branch=main&logo=githubactions&logoColor=white)](https://github.com/Jason3900/fosi-zd3-control/actions/workflows/universal.yml)
+[![MIT 许可证](https://img.shields.io/github/license/Jason3900/fosi-zd3-control?color=7856BD)](LICENSE)
+[![GitHub 星标](https://img.shields.io/github/stars/Jason3900/fosi-zd3-control?style=flat&color=E6A23C)](https://github.com/Jason3900/fosi-zd3-control)
+[![待处理问题](https://img.shields.io/github/issues/Jason3900/fosi-zd3-control?color=DF6C32)](https://github.com/Jason3900/fosi-zd3-control/issues)
+
 [English](README.md) · **简体中文**
 
 用安卓手机的红外发射器控制 **Fosi Audio ZD3**。在圆盘上滑动调节音量，转动图标滚轮切换五路输入，也可以直接从桌面小组件操作。

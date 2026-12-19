@@ -1,5 +1,13 @@
 # ZD3 Remote for Android
 
+[![Latest release](https://img.shields.io/github/v/release/Jason3900/fosi-zd3-control?logo=github&color=1677D2)](https://github.com/Jason3900/fosi-zd3-control/releases/latest)
+[![Release downloads](https://img.shields.io/github/downloads/Jason3900/fosi-zd3-control/total?color=00897B)](https://github.com/Jason3900/fosi-zd3-control/releases)
+[![Android 8.0 or later](https://img.shields.io/badge/Android-8.0%2B-27874B?logo=android&logoColor=white)](#get-started)
+[![Build status](https://img.shields.io/github/actions/workflow/status/Jason3900/fosi-zd3-control/universal.yml?branch=main&logo=githubactions&logoColor=white)](https://github.com/Jason3900/fosi-zd3-control/actions/workflows/universal.yml)
+[![MIT License](https://img.shields.io/github/license/Jason3900/fosi-zd3-control?color=7856BD)](LICENSE)
+[![GitHub stars](https://img.shields.io/github/stars/Jason3900/fosi-zd3-control?style=flat&color=E6A23C)](https://github.com/Jason3900/fosi-zd3-control)
+[![Open issues](https://img.shields.io/github/issues/Jason3900/fosi-zd3-control?color=DF6C32)](https://github.com/Jason3900/fosi-zd3-control/issues)
+
 **English** · [简体中文](README.zh-CN.md)
 
 Control your **Fosi Audio ZD3** with your phone’s infrared emitter. Swipe the volume dial, scroll through five inputs, or use the home screen widget for quick access.
