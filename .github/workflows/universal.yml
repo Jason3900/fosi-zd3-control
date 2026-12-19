@@ -4,59 +4,83 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [main, 'release/v*']
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Draft release version to publish (e.g. 1.4)'
+        required: true
+        type: string
 
 permissions:
   contents: read
 
 jobs:
   build:
+    if: github.event_name != 'workflow_dispatch'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - &checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
-          fetch-depth: 2
-      - name: Run tests and rebuild from source
-        run: JAVA_HOME="$JAVA_HOME_25_X64" python3 build.py --unsigned
-      - name: Verify signed APK and source revision
-        if: github.event_name == 'push' && startsWith(github.ref, 'refs/heads/release/v')
+      - &check_apks
+        name: Reject APKs in the source tree
         run: |
-          set -euo pipefail
-          version="${GITHUB_REF_NAME#release/v}"
-          [[ "$version" =~ ^[0-9]+(\.[0-9]+)+$ ]]
-          apk="ZD3-$version-universal.apk"
-          test "$(git diff --name-only HEAD^ HEAD)" = "$apk"
-          JAVA_HOME="$JAVA_HOME_25_X64" python3 verify_release.py "$apk"
+          tracked="$(git ls-files -- ':(icase)*.apk')"
+          if [[ -n "$tracked" ]]; then
+            echo "::error::Upload APKs to GitHub Releases only."
+            echo "$tracked"
+            exit 1
+          fi
+      - &rebuild
+        name: Run tests and rebuild from source
+        run: JAVA_HOME="$JAVA_HOME_25_X64" python3 build.py --unsigned
 
   publish:
-    needs: build
-    if: github.event_name == 'push' && startsWith(github.ref, 'refs/heads/release/v')
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    concurrency: publish-universal
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 10
     permissions:
       contents: write
+    env:
+      version: ${{ inputs.version }}
+      GH_REPO: ${{ github.repository }}
     steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
-        with:
-          persist-credentials: false
-          fetch-depth: 2
-      - name: Publish APK and checksum for the source commit
+      - *checkout
+      - *check_apks
+      - *rebuild
+      - name: Download the signed APK from an unpublished draft
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          version="${GITHUB_REF_NAME#release/v}"
+          [[ "$version" =~ ^[0-9]+(\.[0-9]+)+$ ]]
+          tag="v$version"
           apk="ZD3-$version-universal.apk"
-          source_commit="$(git rev-parse HEAD^)"
+          existing="$(git ls-remote --tags origin "refs/tags/$tag")"
+          test -z "$existing"
+          test "$(gh release view "$tag" --json isDraft --jq .isDraft)" = true
+          gh release download "$tag" --pattern "$apk" --dir "$RUNNER_TEMP"
+      - name: Verify signature and compare APK contents with the source build
+        run: JAVA_HOME="$JAVA_HOME_25_X64" python3 verify_release.py "$RUNNER_TEMP/ZD3-$version-universal.apk"
+      - name: Publish the verified APK and checksum
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="v$version"
+          apk="ZD3-$version-universal.apk"
+          cd "$RUNNER_TEMP"
           sha256sum "$apk" > "$apk.sha256"
-          if gh release view "v$version" >/dev/null 2>&1; then
-            echo "::error::Release v$version already exists"
-            exit 1
-          fi
-          gh release create "v$version" "$apk" "$apk.sha256" \
-            --target "$source_commit" --title "ZD3 Remote v$version" --notes-file - <<EOF
+          gh release view "$tag" --json isDraft,assets | jq -e --arg apk "$apk" \
+            --arg digest "sha256:$(cut -d ' ' -f1 "$apk.sha256")" \
+            '.isDraft and any(.assets[]; .name == $apk and .digest == $digest)'
+          gh release upload "$tag" "$apk.sha256" --clobber
+          gh release edit "$tag" --draft=false \
+            --target "$GITHUB_SHA" --title "ZD3 Remote $tag" --notes-file - <<EOF
           ## Installation
 
           Download **$apk** from **Assets** and open it on your phone. The same APK works across CPU architectures.
