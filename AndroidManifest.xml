@@ -1,0 +1,22 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="io.jason.zd3remote" android:versionCode="3" android:versionName="1.2">
+    <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="36" />
+    <uses-permission android:name="android.permission.TRANSMIT_IR" />
+    <uses-feature android:name="android.hardware.consumerir" android:required="false" />
+    <application android:allowBackup="false" android:label="ZD3 遥控"
+        android:icon="@mipmap/launcher" android:theme="@style/RemoteTheme">
+        <activity android:name=".MainActivity" android:exported="true"
+            android:launchMode="singleTop">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <receiver android:name=".RemoteWidget" android:exported="false" android:label="ZD3 遥控">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/remote_widget" />
+        </receiver>
+    </application>
+</manifest>
