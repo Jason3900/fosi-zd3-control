@@ -1,0 +1,60 @@
+name: Universal APK
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, 'release/v*']
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Run tests and rebuild from source
+        run: JAVA_HOME="$JAVA_HOME_25_X64" python3 build.py --unsigned
+      - name: Verify signed APK and source revision
+        if: github.event_name == 'push' && startsWith(github.ref, 'refs/heads/release/v')
+        run: |
+          set -euo pipefail
+          version="${GITHUB_REF_NAME#release/v}"
+          [[ "$version" =~ ^[0-9]+(\.[0-9]+)+$ ]]
+          apk="ZD3-$version-universal.apk"
+          test "$(git diff --name-only HEAD^ HEAD)" = "$apk"
+          JAVA_HOME="$JAVA_HOME_25_X64" python3 verify_release.py "$apk"
+
+  publish:
+    needs: build
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/heads/release/v')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Publish APK and checksum for the source commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version="${GITHUB_REF_NAME#release/v}"
+          apk="ZD3-$version-universal.apk"
+          source_commit="$(git rev-parse HEAD^)"
+          sha256sum "$apk" > "$apk.sha256"
+          if gh release view "v$version" >/dev/null 2>&1; then
+            echo "::error::Release v$version already exists"
+            exit 1
+          fi
+          gh release create "v$version" "$apk" "$apk.sha256" \
+            --target "$source_commit" --title "ZD3 遥控 v$version" \
+            --notes "下载 **$apk** 安装。适用于 Android 8.0 及以上、支持系统红外发射接口的手机。无需选择 CPU 架构。首次使用可对准 ZD3，轻点右上方的显示屏按钮测试。"

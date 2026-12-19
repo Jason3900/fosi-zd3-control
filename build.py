@@ -1,5 +1,6 @@
 """Build and test with local Android SDK tools and a JDK. No downloads."""
 from pathlib import Path
+import argparse
 import os
 import shutil
 import subprocess
@@ -25,6 +26,10 @@ def run(*args):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--unsigned", action="store_true",
+                        help="Stop after tests and alignment, before accessing a keystore")
+    args = parser.parse_args()
     for subdir in ["classes", "gen", "tests", "dex"]:
         folder = build / subdir
         if folder.exists():
@@ -48,6 +53,10 @@ def main():
     with zipfile.ZipFile("build/resources.apk", "a") as apk:
         apk.write("build/dex/classes.dex", "classes.dex", compress_type=zipfile.ZIP_DEFLATED)
     run(bt / "zipalign", "-f", "4", "build/resources.apk", "build/aligned.apk")
+    if args.unsigned:
+        run(bt / "zipalign", "-c", "4", "build/aligned.apk")
+        print(build / "aligned.apk")
+        return
 
     signing_key = keystore if keystore.exists() else root / "debug.keystore"
     if not signing_key.exists():
